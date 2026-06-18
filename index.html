@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>先机案例库｜研判型首页样例</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.3.0/dist/echarts.min.js"></script>
+  <style>
+    :root{
+      --mj-orange:#F6AB00;
+      --mj-orange-dark:#E29500;
+      --mj-orange-soft:#FFF4D8;
+      --mj-blue:#5E74A6;
+      --mj-red:#D94E54;
+      --mj-green:#28A66A;
+      --mj-cyan:#2D9CDB;
+      --ink:#24313C;
+      --sub:#6B7886;
+      --muted:#9AA7B3;
+      --line:#E8EDF3;
+      --bg:#F5F7FA;
+      --card:#FFFFFF;
+      --shadow:0 12px 34px rgba(35,49,60,.08);
+      --shadow-soft:0 8px 22px rgba(35,49,60,.06);
+    }
+
+    *{box-sizing:border-box;}
+    body{
+      font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+      color:var(--ink);
+      background:#fff;
+      line-height:1.7;
+    }
+    a{color:inherit;text-decoration:none;}
+    a:hover{text-decoration:none;color:var(--mj-orange-dark);}
+
+    .navbar{
+      background:#fff;
+      box-shadow:0 2px 12px rgba(0,0,0,.05);
+      padding:.75rem 0;
+    }
+    .navbar-brand{
+      font-weight:800;
+      letter-spacing:.5px;
+      color:var(--ink)!important;
+    }
+    .navbar-brand .brand-m{
+      display:inline-flex;align-items:center;justify-content:center;
+      width:34px;height:34px;border-radius:10px;
+      background:linear-gradient(135deg,var(--mj-orange),#FFCB55);
+      color:#fff;font-weight:900;margin-right:8px;
+      box-shadow:0 8px 16px rgba(246,171,0,.26);
+    }
+    .nav-link{font-weight:600;color:#607080!important;font-size:.95rem;margin:0 .2rem;}
+    .nav-link.active,.nav-link:hover{color:var(--mj-orange-dark)!important;}
+    .btn-primary{
+      background:var(--mj-orange);border-color:var(--mj-orange);font-weight:700;
+      box-shadow:0 8px 18px rgba(246,171,0,.24);
+    }
+    .btn-primary:hover{background:var(--mj-orange-dark);border-color:var(--mj-orange-dark);}
+    .btn-outline-primary{border-color:var(--mj-orange);color:var(--mj-orange);font-weight:700;}
+    .btn-outline-primary:hover,.btn-outline-primary.active{background:var(--mj-orange);border-color:var(--mj-orange);color:#fff;}
+
+    .section{padding:64px 0;}
+    .section.bg{background:var(--bg);}
+    .section-title{
+      font-size:30px;font-weight:800;line-height:1.35;margin-bottom:8px;color:var(--ink);
+      letter-spacing:-.5px;
+    }
+    .section-title:after{
+      content:"";display:block;width:58px;height:4px;border-radius:4px;background:var(--mj-orange);margin-top:14px;
+    }
+    .section-desc{font-size:16px;color:var(--sub);margin-top:18px;margin-bottom:28px;}
+
+    .hero{
+      position:relative;overflow:hidden;
+      padding:78px 0 58px;
+      background:
+        radial-gradient(circle at 15% 15%,rgba(246,171,0,.13),transparent 26%),
+        radial-gradient(circle at 78% 18%,rgba(246,171,0,.08),transparent 20%),
+        linear-gradient(135deg,#fff 0%,#F7F9FC 100%);
+    }
+    .hero:before{
+      content:"";position:absolute;right:-120px;top:-90px;width:360px;height:360px;border-radius:50%;
+      background:rgba(246,171,0,.06);
+    }
+    .hero:after{
+      content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);
+    }
+    .hero-title{
+      font-size:46px;line-height:1.18;font-weight:900;letter-spacing:-1px;color:var(--ink);margin-bottom:22px;
+    }
+    .hero-title span{color:var(--mj-orange);display:block;}
+    .hero-lead{font-size:18px;color:#536273;max-width:650px;margin-bottom:30px;}
+    .hero-actions .btn{padding:12px 25px;border-radius:8px;margin-right:12px;}
+    .hero-meta{display:flex;gap:20px;margin-top:28px;color:var(--sub);font-size:14px;flex-wrap:wrap;}
+    .hero-meta b{color:var(--ink);font-size:20px;margin-right:4px;}
+
+    .search-panel{
+      background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:28px;
+      position:relative;z-index:1;border:1px solid rgba(232,237,243,.8);
+    }
+    .search-panel h4{font-weight:800;margin-bottom:18px;}
+    .form-control{border-color:#DDE5EE;color:var(--ink);height:44px;border-radius:7px;}
+    .form-control:focus{border-color:var(--mj-orange);box-shadow:0 0 0 .15rem rgba(246,171,0,.12);}
+    label{font-weight:700;color:#596879;font-size:14px;margin-bottom:6px;}
+    .quick-tags{margin-top:12px;}
+    .quick-tags span{
+      display:inline-block;padding:4px 10px;background:#F4F7FA;border-radius:20px;color:#687789;font-size:12px;margin:0 5px 7px 0;
+    }
+
+    .task-card{
+      height:100%;border-radius:16px;background:#fff;padding:22px;box-shadow:var(--shadow-soft);
+      border:1px solid #ECF0F4;transition:.25s;
+    }
+    .task-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(246,171,0,.35);}
+    .task-icon{
+      width:46px;height:46px;border-radius:14px;background:var(--mj-orange-soft);color:var(--mj-orange);
+      display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px;
+    }
+    .task-card h5{font-weight:800;margin-bottom:8px;}
+    .task-card p{color:var(--sub);font-size:14px;margin-bottom:0;}
+
+    .ai-card{
+      border-radius:18px;background:linear-gradient(135deg,#fff 0%,#FFF9EC 100%);
+      border:1px solid rgba(246,171,0,.25);box-shadow:var(--shadow);padding:28px;
+    }
+    .ai-title{display:flex;align-items:center;font-weight:900;font-size:22px;margin-bottom:18px;}
+    .ai-title i{color:var(--mj-orange);margin-right:10px;}
+    .case-input{height:108px!important;resize:none;border-radius:10px;}
+    .similar-item{
+      background:#fff;border:1px solid #EEF2F6;border-radius:14px;padding:16px 16px 14px;margin-bottom:12px;
+      transition:.2s;
+    }
+    .similar-item:hover{border-color:rgba(246,171,0,.5);transform:translateX(2px);}
+    .similar-score{
+      width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--mj-orange) 0 86%,#F1F3F5 86% 100%);
+      display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--ink);position:relative;margin-left:14px;flex-shrink:0;
+    }
+    .similar-score:before{content:"";position:absolute;width:45px;height:45px;border-radius:50%;background:#fff;}
+    .similar-score span{position:relative;font-size:15px;}
+    .tag{
+      display:inline-block;padding:4px 10px;border-radius:20px;background:rgba(246,171,0,.14);color:#C78300;
+      font-size:12px;font-weight:700;margin:4px 5px 0 0;
+    }
+    .tag.blue{background:rgba(94,116,166,.14);color:var(--mj-blue);}
+    .tag.red{background:rgba(217,78,84,.12);color:var(--mj-red);}
+    .tag.green{background:rgba(40,166,106,.12);color:var(--mj-green);}
+    .tag.gray{background:#F1F3F5;color:#697784;}
+
+    .chart-card,.rank-card,.portrait-card,.tool-card{
+      background:#fff;border-radius:18px;border:1px solid #ECF0F4;box-shadow:var(--shadow-soft);padding:24px;height:100%;
+    }
+    .chart-title{font-size:20px;font-weight:900;margin-bottom:8px;}
+    .chart-sub{color:var(--sub);font-size:14px;margin-bottom:16px;}
+    .chart-box{height:380px;}
+    .legend-note{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+    .quadrant-note{font-size:12px;background:#F7F9FC;border:1px solid #E8EDF3;border-radius:7px;padding:6px 9px;color:var(--sub);}
+
+    .rank-tabs .btn{font-size:13px;padding:5px 12px;box-shadow:none;}
+    .rank-item{
+      display:flex;align-items:flex-start;border-bottom:1px solid #EEF2F6;padding:16px 0;
+    }
+    .rank-item:last-child{border-bottom:none;}
+    .rank-no{
+      width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--mj-orange-soft);
+      color:var(--mj-orange);font-weight:900;margin-right:14px;flex-shrink:0;
+    }
+    .rank-item.top .rank-no{background:var(--mj-orange);color:#fff;}
+    .rank-title{font-weight:800;margin-bottom:4px;line-height:1.45;}
+    .rank-reason{font-size:12px;color:#7B8793;margin-top:5px;}
+    .heat-score{font-weight:900;color:var(--mj-red);white-space:nowrap;margin-left:16px;}
+    .heat-score i{margin-right:4px;}
+
+    .category-tabs .nav-link{
+      border:1px solid #E2E8F0!important;border-radius:20px!important;margin-right:8px;color:var(--sub)!important;background:#fff;
+      padding:7px 16px!important;
+    }
+    .category-tabs .nav-link.active{background:var(--mj-orange)!important;border-color:var(--mj-orange)!important;color:#fff!important;}
+    .cat-card{
+      background:#fff;border-radius:15px;border:1px solid #EDF1F5;padding:20px;text-align:center;transition:.22s;height:100%;
+    }
+    .cat-card:hover{border-color:rgba(246,171,0,.5);box-shadow:var(--shadow-soft);transform:translateY(-3px);}
+    .cat-icon{
+      width:54px;height:54px;border-radius:50%;background:var(--mj-orange-soft);color:var(--mj-orange);
+      display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:22px;
+    }
+    .cat-card h6{font-weight:800;margin-bottom:4px;}
+    .cat-card small{color:var(--sub);}
+
+    .portrait-card .metric{
+      border-radius:14px;background:#F8FAFC;border:1px solid #EDF1F5;padding:14px;margin-bottom:12px;
+    }
+    .metric-label{font-size:13px;color:var(--sub);}
+    .metric-value{font-size:24px;font-weight:900;color:var(--ink);}
+    .risk-list li{margin-bottom:10px;color:#536273;}
+    .risk-list b{color:var(--ink);}
+
+    .case-card{
+      background:#fff;border:1px solid #EEF2F6;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-soft);height:100%;transition:.25s;
+    }
+    .case-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(246,171,0,.35);}
+    .case-cover{height:138px;background:linear-gradient(135deg,#DDE3EA,#F9FBFD);position:relative;overflow:hidden;}
+    .case-cover:before{
+      content:"";position:absolute;right:-40px;top:-50px;width:150px;height:150px;border-radius:50%;background:rgba(246,171,0,.23);
+    }
+    .case-cover .cover-icon{position:absolute;right:24px;bottom:18px;font-size:52px;color:rgba(246,171,0,.72);}
+    .case-body{padding:18px;}
+    .case-title{font-size:18px;font-weight:900;line-height:1.45;margin-bottom:10px;min-height:52px;}
+    .case-meta{font-size:12px;color:var(--sub);display:flex;justify-content:space-between;margin-bottom:10px;}
+    .case-summary{font-size:14px;color:#596879;height:48px;overflow:hidden;margin:12px 0;}
+    .case-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid #EEF2F6;padding-top:12px;margin-top:12px;}
+    .case-kpis div{background:#F8FAFC;border-radius:10px;text-align:center;padding:7px 2px;}
+    .case-kpis b{display:block;color:var(--ink);font-size:15px;line-height:1.2;}
+    .case-kpis span{font-size:11px;color:var(--sub);}
+    .card-actions{display:flex;gap:8px;margin-top:14px;}
+    .card-actions .btn{font-size:12px;padding:6px 10px;border-radius:7px;}
+
+    .topic-card{
+      height:230px;border-radius:18px;position:relative;overflow:hidden;background:#333;box-shadow:var(--shadow-soft);margin-bottom:24px;
+    }
+    .topic-card:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.82));z-index:1;}
+    .topic-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.78);transition:.3s;}
+    .topic-card:hover .topic-bg{transform:scale(1.05);}
+    .topic-content{position:absolute;left:24px;right:24px;bottom:22px;color:#fff;z-index:2;}
+    .topic-content h4{font-weight:900;margin-bottom:8px;}
+    .topic-content p{margin-bottom:8px;color:rgba(255,255,255,.86);}
+    .topic-type{position:absolute;top:18px;left:18px;z-index:2;background:rgba(246,171,0,.9);color:#fff;font-size:12px;font-weight:800;border-radius:20px;padding:5px 10px;}
+
+    .experience-card{
+      background:#fff;border-radius:18px;border:1px solid #ECF0F4;box-shadow:var(--shadow-soft);padding:22px;height:100%;
+    }
+    .experience-card h5{font-weight:900;margin-bottom:12px;}
+    .experience-card .num{font-size:36px;font-weight:900;color:rgba(246,171,0,.28);line-height:1;margin-bottom:8px;}
+    .experience-card p{color:var(--sub);font-size:14px;margin-bottom:14px;}
+
+    .compare-bar{
+      position:sticky;bottom:18px;z-index:10;background:#fff;border:1px solid rgba(246,171,0,.35);box-shadow:0 10px 30px rgba(0,0,0,.12);
+      border-radius:14px;padding:12px 16px;margin-top:18px;display:flex;align-items:center;justify-content:space-between;
+    }
+    .compare-badges span{display:inline-block;background:var(--mj-orange-soft);color:#B87800;font-weight:800;border-radius:20px;padding:5px 10px;margin-right:6px;font-size:12px;}
+
+    .footer{background:#263238;color:rgba(255,255,255,.72);padding:44px 0 26px;}
+    .footer h5{color:#fff;font-weight:800;margin-bottom:14px;}
+    .footer a{display:block;color:rgba(255,255,255,.72);font-size:14px;margin-bottom:8px;}
+    .footer a:hover{color:var(--mj-orange);}
+    .copyright{border-top:1px solid rgba(255,255,255,.1);margin-top:24px;padding-top:20px;text-align:center;font-size:13px;color:rgba(255,255,255,.55);}
+
+    @media(max-width:991px){
+      .hero-title{font-size:36px;}
+      .section-title{font-size:26px;}
+      .search-panel{margin-top:28px;}
+      .chart-box{height:320px;}
+      .compare-bar{display:none;}
+    }
+    @media(max-width:575px){
+      .hero{padding:48px 0;}
+      .hero-title{font-size:30px;}
+      .section{padding:44px 0;}
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#"><span class="brand-m">M</span>先机<span style="color:var(--mj-orange)">案例库</span></a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="#">首页</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">案例数据库</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">相似推荐</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">多案例对比</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">专题复盘</a></li>
+          <li class="nav-item ml-lg-3"><a class="btn btn-sm btn-outline-primary" href="#"><i class="fas fa-bookmark mr-1"></i> 我的收藏</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <h1 class="hero-title">专业舆情案例库<span>从案例陈列到经验复用</span></h1>
+          <p class="hero-lead">汇集典型舆情事件、行业风险画像与处置复盘，通过相似案例推荐、多维检索和多案例对比，帮助用户快速找到可参考的历史经验。</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary"><i class="fas fa-search mr-2"></i>开始查找案例</button>
+            <button class="btn btn-outline-primary"><i class="fas fa-random mr-2"></i>进入对比工作台</button>
+          </div>
+          <div class="hero-meta">
+            <div><b>18,562</b>案例沉淀</div>
+            <div><b>132</b>风险标签</div>
+            <div><b>12</b>重点行业</div>
+            <div><b>97%</b>标签覆盖率</div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="search-panel">
+            <h4>高级舆情搜索</h4>
+            <div class="form-group">
+              <input type="text" class="form-control form-control-lg" placeholder="输入事件关键词、企业名或风险描述..." />
+              <div class="quick-tags">
+                <span>食品安全</span><span>数据泄露</span><span>虚假宣传</span><span>高管言论</span><span>业主维权</span>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6 form-group"><label>时间范围</label><select class="form-control"><option>全部时间</option><option>近7天</option><option>近30天</option><option>近一年</option></select></div>
+              <div class="col-md-6 form-group"><label>情感倾向</label><select class="form-control"><option>全部</option><option>负面</option><option>中性</option><option>正面</option></select></div>
+            </div>
+            <div class="row">
+              <div class="col-md-6 form-group"><label>行业分类</label><select class="form-control"><option>全部行业</option><option>房地产</option><option>汽车</option><option>互联网</option><option>食品餐饮</option></select></div>
+              <div class="col-md-6 form-group"><label>处置状态</label><select class="form-control"><option>全部状态</option><option>持续发酵</option><option>已回应</option><option>已平息</option><option>二次反转</option></select></div>
+            </div>
+            <button class="btn btn-primary btn-block mt-2">搜索舆情事件</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section bg">
+    <div class="container">
+      <h2 class="section-title">按任务进入案例库</h2>
+      <p class="section-desc">首页不只是展示案例，而是根据用户目标设计入口：找参考、看行业、做对比、学经验。</p>
+      <div class="row">
+        <div class="col-lg-3 col-md-6 mb-4"><div class="task-card"><div class="task-icon"><i class="fas fa-magic"></i></div><h5>找参考</h5><p>输入当前事件，快速匹配相似案例、相似原因与处置参考。</p></div></div>
+        <div class="col-lg-3 col-md-6 mb-4"><div class="task-card"><div class="task-icon"><i class="fas fa-industry"></i></div><h5>看行业</h5><p>查看某行业高发风险、典型平台、代表案例与近期变化。</p></div></div>
+        <div class="col-lg-3 col-md-6 mb-4"><div class="task-card"><div class="task-icon"><i class="fas fa-balance-scale"></i></div><h5>做对比</h5><p>选择多个案例，对比声量、观点、平台、路径和处置结果。</p></div></div>
+        <div class="col-lg-3 col-md-6 mb-4"><div class="task-card"><div class="task-icon"><i class="fas fa-lightbulb"></i></div><h5>学经验</h5><p>沉淀回应时机、处置误区、优秀声明和风险复盘方法。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="ai-card">
+        <div class="row align-items-center">
+          <div class="col-lg-5 mb-4 mb-lg-0">
+            <div class="ai-title"><i class="fas fa-robot"></i>AI相似案例推荐</div>
+            <p class="text-muted">将“当前事件”作为输入，系统按行业、风险类型、传播平台、观点焦点和处置状态匹配历史案例。</p>
+            <textarea class="form-control case-input mb-3" placeholder="例：某餐饮品牌被短视频曝光后厨卫生问题，微博与小红书快速扩散，门店所在城市监管部门已介入..."></textarea>
+            <button class="btn btn-primary"><i class="fas fa-wand-magic-sparkles mr-2"></i>生成相似案例</button>
+            <button class="btn btn-outline-primary ml-2">上传舆情链接</button>
+          </div>
+          <div class="col-lg-7">
+            <div class="similar-item d-flex justify-content-between align-items-center">
+              <div><h6 class="font-weight-bold mb-1">连锁餐饮品牌食品安全事件复盘</h6><div><span class="tag red">食品安全</span><span class="tag">短视频扩散</span><span class="tag blue">监管介入</span></div><div class="text-muted small mt-2">相似原因：同属餐饮后厨曝光 / 短视频首发 / 多平台发酵 / 官方回应滞后</div></div><div class="similar-score"><span>86%</span></div>
+            </div>
+            <div class="similar-item d-flex justify-content-between align-items-center">
+              <div><h6 class="font-weight-bold mb-1">网红餐厅食品安全争议与舆论反转</h6><div><span class="tag red">消费投诉</span><span class="tag">小红书</span><span class="tag green">回应复盘</span></div><div class="text-muted small mt-2">可参考：黄金回应窗口、门店整改公示、第三方检测发布节奏</div></div><div class="similar-score"><span>78%</span></div>
+            </div>
+            <div class="similar-item d-flex justify-content-between align-items-center mb-0">
+              <div><h6 class="font-weight-bold mb-1">食品企业异物投诉传播路径分析</h6><div><span class="tag">微博发酵</span><span class="tag blue">媒体跟进</span><span class="tag gray">已平息</span></div><div class="text-muted small mt-2">可参考：媒体问询响应、消费者沟通、舆情回落周期判断</div></div><div class="similar-score"><span>72%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 mb-4 mb-lg-0">
+          <div class="chart-card">
+            <div class="d-flex justify-content-between align-items-start flex-wrap">
+              <div><div class="chart-title">案例风险坐标图</div><div class="chart-sub">横轴为传播广度，纵轴为风险强度，气泡大小代表热度指数。</div></div>
+              <div class="btn-group btn-group-sm"><button class="btn btn-outline-primary active">行业</button><button class="btn btn-outline-primary">风险类型</button><button class="btn btn-outline-primary">平台</button></div>
+            </div>
+            <div id="riskChart" class="chart-box"></div>
+            <div class="legend-note">
+              <span class="quadrant-note">高声量高风险：重点复盘</span>
+              <span class="quadrant-note">低声量高风险：预警关注</span>
+              <span class="quadrant-note">高声量低风险：传播观察</span>
+              <span class="quadrant-note">低声量低风险：普通案例</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="rank-card">
+            <div class="d-flex justify-content-between align-items-center mb-3"><div class="chart-title mb-0">今日关注</div><div class="rank-tabs btn-group btn-group-sm"><button class="btn btn-outline-primary active">热度榜</button><button class="btn btn-outline-primary">风险榜</button></div></div>
+            <div class="rank-item top"><div class="rank-no">1</div><div class="flex-grow-1"><div class="rank-title">新能源汽车品牌虚假宣传事件分析</div><span class="tag red">高热爆发</span><span class="tag">消费者权益</span><div class="rank-reason">上榜原因：24小时内声量快速攀升，多平台扩散。</div></div><div class="heat-score"><i class="fas fa-fire"></i>98.5</div></div>
+            <div class="rank-item"><div class="rank-no">2</div><div class="flex-grow-1"><div class="rank-title">互联网公司裁员风波舆情报告</div><span class="tag red">劳资纠纷</span><span class="tag blue">脉脉首发</span><div class="rank-reason">上榜原因：员工爆料集中，知乎与微博讨论升温。</div></div><div class="heat-score"><i class="fas fa-fire"></i>92.3</div></div>
+            <div class="rank-item"><div class="rank-no">3</div><div class="flex-grow-1"><div class="rank-title">网红餐厅食品安全事件追踪</div><span class="tag red">食品安全</span><span class="tag">监管介入</span><div class="rank-reason">上榜原因：短视频证据传播快，监管通报引发二次讨论。</div></div><div class="heat-score"><i class="fas fa-fire"></i>88.7</div></div>
+            <div class="rank-item"><div class="rank-no">4</div><div class="flex-grow-1"><div class="rank-title">高校管理政策调整引发网络讨论</div><span class="tag blue">教育政策</span><span class="tag gray">观点分化</span><div class="rank-reason">上榜原因：学生群体观点分化，校园社群扩散明显。</div></div><div class="heat-score"><i class="fas fa-fire"></i>85.2</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end flex-wrap mb-4">
+        <div><h2 class="section-title mb-0">多维分类入口</h2><p class="section-desc mb-0">不只按行业浏览，也可按风险类型、传播平台、主体类型和处置结果进入案例。</p></div>
+        <ul class="nav category-tabs mt-3 mt-lg-0" id="caseTab" role="tablist">
+          <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#industry">按行业</a></li>
+          <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#riskType">按风险类型</a></li>
+          <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#platform">按平台</a></li>
+          <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#result">按处置结果</a></li>
+        </ul>
+      </div>
+      <div class="tab-content">
+        <div class="tab-pane fade show active" id="industry"><div class="row">
+          <div class="col-lg-2 col-md-3 col-6 mb-4"><div class="cat-card"><div class="cat-icon"><i class="fas fa-building"></i></div><h6>房地产</h6><small>312案例</small></div></div>
+          <div class="col-lg-2 col-md-3 col-6 mb-4"><div class="cat-card"><div class="cat-icon"><i class="fas fa-car"></i></div><h6>汽车</h6><small>287案例</small></div></div>
+          <div class="col-lg-2 col-md-3 col-6 mb-4"><div class="cat-card"><div class="cat-icon"><i class="fas fa-globe"></i></div><h6>互联网</h6><small>486案例</small></div></div>
+          <div class="col-lg-2 col-md-3 col-6 mb-4"><div class="cat-card"><div class="cat-icon"><i class="fas fa-utensils"></i></div><h6>食品餐饮</h6><small>345案例</small></div></div>
+          <div class="col-lg-2 col-md-3 col-6 mb-4"><div class="cat-card"><div class="cat-icon"><i class="fas fa-heartbeat"></i></div><h6>医疗健康</h6><small>321案例</small></div></div>
+          <div class="col-lg-2 col-md-3 col-6 mb-4"><div class="cat-card"><div class="cat-icon"><i class="fas fa-graduation-cap"></i></div><h6>教育</h6><small>265案例</small></div></div>
+        </div></div>
+        <div class="tab-pane fade" id="riskType"><div class="row">
+          <div class="col-lg-2 col-md-3 col-6 mb-4"><div class="cat-card"><div class="cat-icon"><i class="fas fa-exclamation-triangle"></i></div><h6>食品安全</h6><small>182案例</small></div></div>
+          <div class="col-lg-2 col-md-3 col-6 mb-4"><div class="cat-card"><div class="cat-icon"><i class="fas fa-user-shield"></i></div><h6>数据隐私</h6><small>156案例</small></div></div>
+          <div class="col-lg-2 col-md-3 col-6 mb-4"><div class="cat-card"><div class="cat-icon"><i class="fas fa-bullhorn"></i></div><h6>虚假宣传</h6><small>213案例</small></div></div>
+          <div class="col-lg-2 col-md-3 col-6 mb-4"><div class="cat-card"><div class="cat-icon"><i class="fas fa-hard-hat"></i></div><h6>安全事故</h6><small>97案例</small></div></div>
+          <div class="col-lg-2 col-md-3 col-6 mb-4"><div class="cat-card"><div class="cat-icon"><i class="fas fa-comments"></i></div><h6>回应不当</h6><small>126案例</small></div></div>
+          <div class="col-lg-2 col-md-3 col-6 mb-4"><div class="cat-card"><div class="cat-icon"><i class="fas fa-user-tie"></i></div><h6>高管言论</h6><small>88案例</small></div></div>
+        </div></div>
+        <div class="tab-pane fade" id="platform"><div class="row">
+          <div class="col-lg-2 col-md-3 col-6 mb-4"><div class="cat-card"><div class="cat-icon"><i class="fab fa-weibo"></i></div><h6>微博</h6><small>2,136案例</small></div></div>
+          <div class="col-lg-2 col-md-3 col-6 mb-4"><div class="cat-card"><div class="cat-icon"><i class="fas fa-video"></i></div><h6>短视频</h6><small>1,522案例</small></div></div>
+          <div class="col-lg-2 col-md-3 col-6 mb-4"><div class="cat-card"><div class="cat-icon"><i class="fas fa-book-open"></i></div><h6>小红书</h6><small>920案例</small></div></div>
+          <div class="col-lg-2 col-md-3 col-6 mb-4"><div class="cat-card"><div class="cat-icon"><i class="fas fa-newspaper"></i></div><h6>新闻媒体</h6><small>1,806案例</small></div></div>
+          <div class="col-lg-2 col-md-3 col-6 mb-4"><div class="cat-card"><div class="cat-icon"><i class="fas fa-users"></i></div><h6>社区论坛</h6><small>678案例</small></div></div>
+          <div class="col-lg-2 col-md-3 col-6 mb-4"><div class="cat-card"><div class="cat-icon"><i class="fab fa-weixin"></i></div><h6>微信</h6><small>1,104案例</small></div></div>
+        </div></div>
+        <div class="tab-pane fade" id="result"><div class="row">
+          <div class="col-lg-3 col-md-6 mb-4"><div class="cat-card"><div class="cat-icon"><i class="fas fa-hourglass-half"></i></div><h6>持续发酵</h6><small>342案例</small></div></div>
+          <div class="col-lg-3 col-md-6 mb-4"><div class="cat-card"><div class="cat-icon"><i class="fas fa-reply"></i></div><h6>已回应</h6><small>1,208案例</small></div></div>
+          <div class="col-lg-3 col-md-6 mb-4"><div class="cat-card"><div class="cat-icon"><i class="fas fa-check-circle"></i></div><h6>已平息</h6><small>2,423案例</small></div></div>
+          <div class="col-lg-3 col-md-6 mb-4"><div class="cat-card"><div class="cat-icon"><i class="fas fa-sync-alt"></i></div><h6>二次反转</h6><small>91案例</small></div></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4 mb-lg-0">
+          <div class="portrait-card">
+            <h3 class="section-title" style="font-size:26px;">行业风险画像</h3>
+            <p class="text-muted">选择行业后，快速查看高发风险、典型平台与代表案例。</p>
+            <select class="form-control mb-3"><option>房地产行业</option><option>新能源汽车</option><option>食品餐饮</option><option>医疗健康</option></select>
+            <div class="row">
+              <div class="col-6"><div class="metric"><div class="metric-label">案例数量</div><div class="metric-value">312</div></div></div>
+              <div class="col-6"><div class="metric"><div class="metric-label">平均热度</div><div class="metric-value">82.6</div></div></div>
+            </div>
+            <ul class="risk-list pl-3 mb-0">
+              <li><b>高发风险：</b>交付延期、物业纠纷、资金压力、业主维权</li>
+              <li><b>主要平台：</b>本地论坛、微博、短视频、小红书</li>
+              <li><b>高发阶段：</b>交付期、监管通报后、集中维权期</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <div class="tool-card">
+            <div class="chart-title">房地产行业风险分布</div>
+            <div class="chart-sub">展示不同风险类型案例数量与平均热度。</div>
+            <div id="industryChart" style="height:315px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end flex-wrap mb-4">
+        <div><h2 class="section-title mb-0">研判型案例卡片</h2><p class="section-desc mb-0">案例卡片不只展示标题和摘要，还直接呈现热度、风险等级、传播平台、处置状态和推荐理由。</p></div>
+        <a href="#" class="btn btn-sm btn-outline-primary mt-3">查看更多 <i class="fas fa-arrow-right ml-1"></i></a>
+      </div>
+      <div class="row">
+        <div class="col-lg-4 mb-4"><div class="case-card"><div class="case-cover"><i class="fas fa-car-crash cover-icon"></i></div><div class="case-body"><div class="case-meta"><span>2025-03-18｜汽车</span><span class="tag red">高风险</span></div><div class="case-title">新能源汽车品牌虚假宣传事件分析</div><div><span class="tag">虚假宣传</span><span class="tag">消费者权益</span><span class="tag blue">短视频扩散</span></div><p class="case-summary">该品牌因续航宣传争议遭消费者集中投诉，引发媒体报道与监管关注。</p><div class="case-kpis"><div><b>94.8</b><span>热度</span></div><div><b>高</b><span>风险</span></div><div><b>已回应</b><span>状态</span></div></div><div class="rank-reason">推荐理由：同类汽车消费投诉代表案例，适合研判回应节奏。</div><div class="card-actions"><button class="btn btn-primary flex-fill">查看详情</button><button class="btn btn-outline-primary">加入对比</button></div></div></div></div>
+        <div class="col-lg-4 mb-4"><div class="case-card"><div class="case-cover"><i class="fas fa-utensils cover-icon"></i></div><div class="case-body"><div class="case-meta"><span>2025-03-12｜餐饮</span><span class="tag red">持续发酵</span></div><div class="case-title">连锁餐饮品牌食品安全事件舆情报告</div><div><span class="tag">食品安全</span><span class="tag blue">监管介入</span><span class="tag">微博扩散</span></div><p class="case-summary">后厨视频曝光后，品牌声誉快速受损，官方回应与整改进度成为焦点。</p><div class="case-kpis"><div><b>91.2</b><span>热度</span></div><div><b>高</b><span>风险</span></div><div><b>发酵</b><span>状态</span></div></div><div class="rank-reason">推荐理由：短视频首发、高热扩散、监管回应链路完整。</div><div class="card-actions"><button class="btn btn-primary flex-fill">查看详情</button><button class="btn btn-outline-primary">加入对比</button></div></div></div></div>
+        <div class="col-lg-4 mb-4"><div class="case-card"><div class="case-cover"><i class="fas fa-database cover-icon"></i></div><div class="case-body"><div class="case-meta"><span>2025-03-08｜科技</span><span class="tag blue">典型案例</span></div><div class="case-title">某科技公司数据泄露事件复盘</div><div><span class="tag">数据安全</span><span class="tag">隐私保护</span><span class="tag green">已平息</span></div><p class="case-summary">用户数据泄露传言引发信任危机，企业通过技术说明与补救方案平息争议。</p><div class="case-kpis"><div><b>86.5</b><span>热度</span></div><div><b>中高</b><span>风险</span></div><div><b>平息</b><span>状态</span></div></div><div class="rank-reason">推荐理由：适合作为数据安全类危机沟通参考。</div><div class="card-actions"><button class="btn btn-primary flex-fill">查看详情</button><button class="btn btn-outline-primary">加入对比</button></div></div></div></div>
+      </div>
+      <div class="compare-bar">
+        <div><b><i class="fas fa-layer-group mr-2" style="color:var(--mj-orange)"></i>对比工作台</b><span class="text-muted ml-2">已选择 3 个案例，可进入多案例对比。</span></div>
+        <div class="compare-badges"><span>汽车虚假宣传</span><span>餐饮食品安全</span><span>数据泄露</span><button class="btn btn-sm btn-primary ml-2">开始对比</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg">
+    <div class="container">
+      <h2 class="section-title">经验复用与专题沉淀</h2>
+      <p class="section-desc">专题不只是案例合集，而是按行业、风险和处置方法组织的知识专题。</p>
+      <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 mb-4"><div class="experience-card"><div class="num">01</div><h5>黄金回应窗口</h5><p>收集高热事件中的首次回应时间、回应方式与后续热度变化。</p><span class="tag">处置经验</span></div></div>
+        <div class="col-lg-3 col-md-6 mb-4"><div class="experience-card"><div class="num">02</div><h5>常见处置误区</h5><p>沉淀删帖、沉默、甩锅、二次回应不当等失败复盘。</p><span class="tag red">失败复盘</span></div></div>
+        <div class="col-lg-3 col-md-6 mb-4"><div class="experience-card"><div class="num">03</div><h5>优秀声明样本</h5><p>提炼不同风险场景下声明结构、证据呈现与表达语气。</p><span class="tag green">话术参考</span></div></div>
+        <div class="col-lg-3 col-md-6 mb-4"><div class="experience-card"><div class="num">04</div><h5>行业风险预警</h5><p>按行业沉淀高发节点、平台特征和年度风险变化。</p><span class="tag blue">行业洞察</span></div></div>
+      </div>
+      <div class="row">
+        <div class="col-md-6"><div class="topic-card"><div class="topic-bg" style="background-image:url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80')"></div><span class="topic-type">行业专题</span><div class="topic-content"><h4>高校舆情事件合集</h4><p>收录近年高校领域典型舆情案例，分析校园舆情特点与应对策略。</p><small>32个案例｜含风险画像与处置复盘</small></div></div></div>
+        <div class="col-md-6"><div class="topic-card"><div class="topic-bg" style="background-image:url('https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=80')"></div><span class="topic-type">风险专题</span><div class="topic-content"><h4>CEO危机公关专题</h4><p>围绕企业高管言论、个人争议与品牌信任风险进行专题复盘。</p><small>28个案例｜含回应策略与声誉管理建议</small></div></div></div>
+        <div class="col-md-6"><div class="topic-card"><div class="topic-bg" style="background-image:url('https://images.unsplash.com/photo-1496171367470-9ed9a91ea931?auto=format&fit=crop&w=900&q=80')"></div><span class="topic-type">处置专题</span><div class="topic-content"><h4>数据安全与隐私保护案例集</h4><p>聚焦数据泄露、隐私争议与平台责任，沉淀科技行业风险应对经验。</p><small>45个案例｜含风险标签和相似案例推荐</small></div></div></div>
+        <div class="col-md-6"><div class="topic-card"><div class="topic-bg" style="background-image:url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=900&q=80')"></div><span class="topic-type">传播专题</span><div class="topic-content"><h4>社交媒体营销舆情风险</h4><p>复盘品牌营销翻车、用户反噬与平台扩散机制，提炼内容审核经验。</p><small>37个案例｜含成功与失败经验对照</small></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-5 mb-4 mb-lg-0"><h5>先机案例库</h5><p>将历史舆情案例转化为可检索、可比较、可复用的知识资产，服务客户研判、销售展示、分析复盘与AI辅助判断。</p></div>
+        <div class="col-lg-2 col-md-4"><h5>产品能力</h5><a href="#">相似案例推荐</a><a href="#">行业风险画像</a><a href="#">多案例对比</a><a href="#">专题复盘</a></div>
+        <div class="col-lg-2 col-md-4"><h5>案例入口</h5><a href="#">按行业浏览</a><a href="#">按风险类型</a><a href="#">按平台浏览</a><a href="#">处置经验</a></div>
+        <div class="col-lg-3 col-md-4"><h5>使用场景</h5><a href="#">客户研判</a><a href="#">销售演示</a><a href="#">分析师复盘</a><a href="#">AI研判训练</a></div>
+      </div>
+      <div class="copyright">© 2026 M+ 苗建信息｜先机案例库页面样例，仅用于工作汇报原型展示</div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const riskChart = echarts.init(document.getElementById('riskChart'));
+    const riskData = [
+      ['汽车虚假宣传',92,82,95,'汽车'],['餐饮食品安全',76,92,91,'餐饮'],['数据泄露',68,88,86,'科技'],
+      ['高校政策争议',64,58,72,'教育'],['物业纠纷',55,78,81,'房地产'],['医美违规',70,85,88,'医疗'],
+      ['高管言论',82,75,84,'互联网'],['安全事故',48,95,76,'工业'],['营销翻车',88,62,80,'消费'],['监管处罚',60,90,83,'金融']
+    ];
+    riskChart.setOption({
+      grid:{left:55,right:30,top:36,bottom:46},
+      tooltip:{formatter:function(p){return '<b>'+p.data[0]+'</b><br/>传播广度：'+p.data[1]+'<br/>风险强度：'+p.data[2]+'<br/>热度指数：'+p.data[3]+'<br/>行业：'+p.data[4];}},
+      xAxis:{name:'传播广度',min:0,max:100,splitLine:{lineStyle:{type:'dashed',color:'#E0E6EE'}},axisLine:{lineStyle:{color:'#A8B4C0'}},axisLabel:{color:'#6B7886'}},
+      yAxis:{name:'风险强度',min:0,max:100,splitLine:{lineStyle:{type:'dashed',color:'#E0E6EE'}},axisLine:{lineStyle:{color:'#A8B4C0'}},axisLabel:{color:'#6B7886'}},
+      series:[{type:'scatter',data:riskData,symbolSize:function(d){return Math.max(22, d[3]/1.6);},itemStyle:{color:'rgba(246,171,0,.72)',borderColor:'#F6AB00',borderWidth:1},label:{show:false},emphasis:{label:{show:true,formatter:function(p){return p.data[0];},position:'top'},itemStyle:{shadowBlur:14,shadowColor:'rgba(246,171,0,.35)'}}}],
+      graphic:[
+        {type:'text',right:28,top:26,style:{text:'重点复盘区',fill:'rgba(217,78,84,.72)',font:'700 14px Microsoft YaHei'}},
+        {type:'text',left:78,top:26,style:{text:'预警关注区',fill:'rgba(217,78,84,.55)',font:'700 14px Microsoft YaHei'}},
+        {type:'line',shape:{x1:0,y1:0,x2:0,y2:280},left:'50%',top:42,style:{stroke:'#E8EDF3',lineDash:[6,6]}},
+        {type:'line',shape:{x1:0,y1:0,x2:620,y2:0},left:55,top:'50%',style:{stroke:'#E8EDF3',lineDash:[6,6]}}
+      ]
+    });
+
+    const industryChart = echarts.init(document.getElementById('industryChart'));
+    industryChart.setOption({
+      tooltip:{trigger:'axis'},
+      legend:{data:['案例数量','平均热度'],top:0,textStyle:{color:'#6B7886'}},
+      grid:{left:55,right:40,top:45,bottom:45},
+      xAxis:{type:'category',data:['交付延期','物业纠纷','业主维权','资金风险','工程质量','监管通报'],axisLabel:{color:'#6B7886'}},
+      yAxis:[{type:'value',name:'案例数',axisLabel:{color:'#6B7886'},splitLine:{lineStyle:{color:'#EDF1F5'}}},{type:'value',name:'热度',min:0,max:100,axisLabel:{color:'#6B7886'},splitLine:{show:false}}],
+      series:[
+        {name:'案例数量',type:'bar',barWidth:28,data:[86,72,68,48,39,28],itemStyle:{color:'#F6AB00',borderRadius:[6,6,0,0]}},
+        {name:'平均热度',type:'line',yAxisIndex:1,data:[84,78,82,88,73,91],symbolSize:8,itemStyle:{color:'#5E74A6'},lineStyle:{width:3,color:'#5E74A6'}}
+      ]
+    });
+
+    window.addEventListener('resize', function(){riskChart.resize();industryChart.resize();});
+  </script>
+</body>
+</html>
